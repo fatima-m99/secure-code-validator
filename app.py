@@ -1,18 +1,24 @@
 import streamlit as st
 from utils.security_checks import basic_analysis
 
+# Configure the Streamlit web page
 st.set_page_config(page_title="Secure Code Validator", page_icon="🛡️")
 
+# Web app title
 st.title("🛡️ Secure Code Validator (MVP)")
 
-st.write("کد پایتون را وارد کنید تا یک بررسی امنیتی اولیه انجام شود.")
+# Instructions for the user
+st.write("Enter Python code below to perform a basic security check.")
 
-code_input = st.text_area("کد پایتون:", height=250)
+# Text area for user to input Python code
+code_input = st.text_area("Python code:", height=250)
 
-if st.button("تحلیل امنیتی"):
+# Button to trigger security analysis
+if st.button("Run Security Analysis"):
     if not code_input.strip():
-        st.warning("لطفاً کد وارد کنید.")
+        st.warning("Please enter some code to analyze.")
     else:
+        # Perform basic security analysis
         result = basic_analysis(code_input)
-        st.success("تحلیل انجام شد!")
+        st.success("Analysis completed!")
         st.write(result)
