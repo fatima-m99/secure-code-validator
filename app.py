@@ -1,8 +1,7 @@
-# app.py
-
 import streamlit as st
 from utils.security_checks import basic_analysis
 from utils.ai_analysis import ai_based_analysis
+import json
 
 st.set_page_config(page_title="Secure Code Validator", page_icon="🛡️")
 st.title("🛡️ Secure Code Validator (AI Enhanced)")
@@ -12,7 +11,6 @@ st.write("Enter Python code below to run both basic static checks and AI-enhance
 code_input = st.text_area("Python code:", height=300)
 
 def colorize_risk(result: str):
-    """Convert risk level text into colored Streamlit HTML."""
     if "Overall Risk: Low" in result:
         return f"<p style='color: #1FAA59; font-weight: bold;'>🟢 Overall Risk: Low</p>"
     if "Overall Risk: Medium" in result:
@@ -27,21 +25,39 @@ if st.button("Run Security Analysis"):
     else:
         st.success("Analysis completed!")
 
-        # Basic static analysis
+        # Basic analysis
         st.subheader("🔍 Basic Static Analysis")
-        st.code(basic_analysis(code_input))
+        basic_result = basic_analysis(code_input)
+        st.code(basic_result)
 
         # AI-enhanced analysis
         st.subheader("🤖 AI-Enhanced Analysis")
-
         ai_result = ai_based_analysis(code_input)
-
-        # Extract last line (risk level)
         last_line = ai_result.split("\n")[-1]
-        risk_html = colorize_risk(last_line)
-        st.markdown(risk_html, unsafe_allow_html=True)
-
-        # show individual findings (except last line)
-        details = ai_result.split("\n")[:-1]
-        for d in details:
+        st.markdown(colorize_risk(last_line), unsafe_allow_html=True)
+        for d in ai_result.split("\n")[:-1]:
             st.markdown(f"• {d}")
+
+        # ---------- Download Section ----------
+        st.subheader("💾 Download Report")
+
+        # Prepare TXT report
+        full_report_txt = f"--- Basic Analysis ---\n{basic_result}\n\n--- AI Analysis ---\n{ai_result}"
+        st.download_button(
+            label="Download TXT",
+            data=full_report_txt,
+            file_name="secure_code_report.txt",
+            mime="text/plain"
+        )
+
+        # Prepare JSON report
+        report_json = {
+            "basic_analysis": basic_result,
+            "ai_analysis": ai_result
+        }
+        st.download_button(
+            label="Download JSON",
+            data=json.dumps(report_json, indent=4),
+            file_name="secure_code_report.json",
+            mime="application/json"
+        )
