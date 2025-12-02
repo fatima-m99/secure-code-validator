@@ -6,6 +6,15 @@ import json
 st.set_page_config(page_title="Secure Code Validator", page_icon="🛡️")
 st.title("🛡️ Secure Code Validator (AI Enhanced)")
 
+st.subheader("📁 Or Upload a Python File")
+uploaded_file = st.file_uploader("Choose a Python file (.py)", type="py")
+
+if uploaded_file is not None:
+    # Read file content
+    code_input = uploaded_file.read().decode("utf-8")
+    st.text_area("Python code from file:", value=code_input, height=300)
+
+
 st.write("Enter Python code below to run both basic static checks and AI-enhanced analysis.")
 
 code_input = st.text_area("Python code:", height=300)
