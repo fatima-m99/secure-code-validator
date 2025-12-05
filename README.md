@@ -1,56 +1,95 @@
-\# Secure Code Validator (MVP)
+# 🛡️ Secure Code Validator (AI Enhanced)
 
-
-
-🛡️ \*\*Secure Code Validator\*\* is a simple web application to perform static security analysis on Python code.  
-
-This MVP helps identify potentially dangerous code patterns and provides warnings to prevent common security risks.
-
-
+Secure Code Validator is a **Python code security analysis tool** that combines **Basic Static Analysis** with **AI-Enhanced Analysis** to evaluate the risk level of your code.  
+The project is built with **Streamlit** and provides a fully interactive experience.
 
 ---
 
+## 🚀 Features
 
+1. **Manual code input or `.py` file upload**  
+   - Users can either paste Python code into the TextArea or upload a `.py` file.
 
-\## Features
+2. **Basic + AI Security Analysis**  
+   - Static checks for common security issues  
+   - AI-powered analysis for more advanced evaluation and recommendations
 
+3. **Risk Level Display with Color Coding**  
+   - Low → Green 🟢  
+   - Medium → Yellow 🟡  
+   - High → Red 🔴
 
+4. **Semi-Circle Gauge Chart (Speedometer style)**  
+   - Visual representation of the code risk with both color and number
 
-\- Detects use of potentially unsafe functions and modules:
-
-&nbsp; - `eval`, `exec`
-
-&nbsp; - `os.system`, `subprocess`
-
-&nbsp; - `open`, `os.remove`
-
-&nbsp; - `pickle`, `ctypes`
-
-\- Provides immediate feedback in a user-friendly Streamlit web interface.
-
-\- Lightweight, project-based, ideal for showcasing in a portfolio.
-
-
+5. **Downloadable Report**  
+   - Output in TXT and JSON formats for sharing or archiving  
 
 ---
 
+## 🖥️ Installation & Running the Project
 
-
-\## Installation
-
-
-
-1\. \*\*Clone the repository\*\* or download the project.
-
-2\. \*\*Create and activate a Conda environment\*\*:
-
-
+### Prerequisites
+- Python 3.10+  
+- Streamlit  
+- Plotly
 
 ```bash
+pip install streamlit plotly
 
-conda create -n secure-ai python=3.11
-
-conda activate secure-ai
-
+Run the Project
+python -m streamlit run app.py
 
 
+A web page will open, allowing you to enter code or upload a file
+
+Click Run Security Analysis
+
+Both textual analysis and the Gauge Chart will be displayed
+
+Download buttons are available to save TXT or JSON reports
+
+📂 Sample Test Files
+
+For quick testing, you can use two sample .py files:
+
+example_low_risk.py → code with low risk
+
+example_high_risk.py → code with high risk
+
+🔧 Project Structure
+secure-code-validator/
+│
+├─ app.py
+├─ utils/
+│  ├─ security_checks.py
+│  └─ ai_analysis.py
+├─ requirements.txt
+└─ README_en.md
+
+📸 Sample Output
+
+
+The Gauge Chart visually shows the risk level of the code.
+
+💡 Technologies Used
+
+Python
+
+Streamlit
+
+Plotly
+
+AI-powered code analysis
+
+⚡ Professional Notes
+
+Suitable for businesses and developers to quickly evaluate code security
+
+Practical project for portfolio and resume
+
+Easily extendable for more advanced analysis or multiple languages
+
+📝 License
+
+This project is released under the MIT License.
